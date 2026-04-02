@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="nebula"></div>
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- ── Countdown Overlay ── -->
+  <div class="overlay" id="overlay" aria-live="assertive">
+    <div class="overlay-inner">
+      <div class="count-ring">
+        <span class="count-num" id="count-num">3</span>
+      </div>
+      <div class="blastoff-wrap" id="blastoff-wrap">
+        <span class="rocket-icon" id="rocket-icon">🚀</span>
+        <span class="blastoff-text">BLAST OFF!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main Container ── -->
+  <div class="container">
+    <header>
+      <h1 class="site-title">☄ SPACE CALCULATOR ☄</h1>
+      <p class="site-sub">Navigate the cosmos — one calculation at a time</p>
+    </header>
+
+    <!-- ══ SECTION 1 — Travel Time ══ -->
+    <section class="card" id="travel-card">
+      <h2 class="card-title">⚡ Interplanetary Travel Time</h2>
+
+      <!-- Output lives at the top -->
+      <div class="output-box" id="travel-output">
+        <span class="output-placeholder" id="travel-text">
+          Select your origin &amp; destination, then hit <em>Submit</em>
+        </span>
+      </div>
+
+      <div class="row two-col">
+        <div class="select-wrap">
+          <label class="field-label" for="from-planet">From Planet</label>
+          <select id="from-planet" class="planet-select">
+            <option value="">— From Planet —</option>
+          </select>
+        </div>
+        <div class="select-wrap">
+          <label class="field-label" for="to-planet">To Planet</label>
+          <select id="to-planet" class="planet-select">
+            <option value="">— To Planet —</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="travel-submit">Submit</button>
+    </section>
+
+    <!-- ══ SECTION 2 — Age Calculator ══ -->
+    <section class="card" id="age-card">
+      <h2 class="card-title">🪐 Your Age on Other Planets</h2>
+
+      <!-- Output lives at the top -->
+      <div class="output-box" id="age-output">
+        <span class="output-placeholder" id="age-text">
+          Enter your Earth age, pick a planet, then hit <em>Calculate</em>
+        </span>
+      </div>
+
+      <div class="age-layout">
+
+        <!-- Left: numpad -->
+        <div class="numpad-wrap">
+          <div class="age-display" id="age-display">0</div>
+          <div class="numpad">
+            <button class="key" data-val="7">7</button>
+            <button class="key" data-val="8">8</button>
+            <button class="key" data-val="9">9</button>
+            <button class="key" data-val="4">4</button>
+            <button class="key" data-val="5">5</button>
+            <button class="key" data-val="6">6</button>
+            <button class="key" data-val="1">1</button>
+            <button class="key" data-val="2">2</button>
+            <button class="key" data-val="3">3</button>
+            <button class="key key-clear" data-val="C">C</button>
+            <button class="key" data-val="0">0</button>
+            <button class="key key-back" data-val="back">⌫</button>
+          </div>
+        </div>
+
+        <!-- Right: planet buttons + submit -->
+        <div class="age-right">
+          <div class="planet-grid" id="planet-grid">
+            <!-- injected by JS -->
+          </div>
+          <button class="submit-btn" id="age-submit">Calculate</button>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="site-footer">Mission Control · Deep Space Calculator v1.0</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
